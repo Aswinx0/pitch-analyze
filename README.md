@@ -150,15 +150,6 @@ A `Metric` looks like:
 }
 ```
 
-Error codes:
-
-| Code | Meaning |
-|---|---|
-| 400 | Not a PDF, corrupt, password-protected or too many pages |
-| 413 | File larger than 15 MB |
-| 422 | PDF has no text layer (image-only slides). Run OCR first |
-| 502 | The LLM call failed or returned output that does not match the schema |
-| 503 | No API key is configured on the server |
 
 ## Consistency rules
 
@@ -250,14 +241,3 @@ live model, so run the sample decks once with a real key before relying on the o
   swapped without touching the rest of the code or the tests.
 - **Fail clearly.** Image-only PDFs, oversized files, bad model output and missing keys each return a
   specific status code and message.
-
-## Limitations and next steps
-
-- Image-only decks need OCR first (for example `ocrmypdf --force-ocr in.pdf out.pdf`). A per-page
-  vision fallback is the natural next step; `pypdfium2` can already render pages to images.
-- Numbers that appear only inside chart images are not read.
-- Slides converted by OCR can produce scrambled tables (labels and values separated). The prompt tells the
-  model to rebuild them, but extraction on such decks is less reliable than on clean text.
-- Rules assume USD and do not check growth rates or CAGR against underlying figures.
-- Live model calls (Gemini and Claude) are covered in tests only through a fake client. Check results
-  on a real deck after changing the model or the prompt.
