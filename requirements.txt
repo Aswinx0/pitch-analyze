@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pypdfium2>=4.30
+pydantic>=2.6
+google-genai>=1.0      # Gemini (free tier)
+anthropic>=0.40        # optional: only if you use Claude
+# dev / tests / sample deck generation
+pytest>=8.0
+httpx>=0.27
+reportlab>=4.0
